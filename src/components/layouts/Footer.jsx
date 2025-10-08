@@ -6,30 +6,31 @@ import { BsInstagram, BsLinkedin, BsTwitter } from "react-icons/bs";
 
 const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-slate-900 boxShadow rounded-xl max-w-7xl p-6 md:p-9">
+<div className="bg-black ">
+      <footer className="boxShadow rounded-xl max-w-7xl mx-auto p-6 md:p-9">
       <div className="flex justify-center gap-[30px] flex-wrap max-w-7xl sm:px-32">
         <div className="flex justify-center sm:justify-between gap-[30px] w-full flex-wrap">
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Service
           </p>
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Features
           </p>
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Our Team
           </p>
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Portfolio
           </p>
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Blog
           </p>
-          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#424242] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
+          <p className="text-[0.9rem] dark:text-[#abc2d3] text-[#fff] hover:text-[#3B9DF8] cursor-pointer transition-all duration-200">
             Contact Us
           </p>
         </div>
 
-        <div className="flex items-center flex-wrap gap-[10px] text-[#424242]">
+        <div className="flex items-center flex-wrap gap-[10px] text-[#fff]">
           <a className="text-[1.3rem] p-1.5 cursor-pointer rounded-full hover:text-white hover:bg-[#3B9DF8] dark:text-[#abc2d3] transition-all duration-300">
             <CgFacebook />
           </a>
@@ -51,6 +52,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
+</div>
   );
 };
 
