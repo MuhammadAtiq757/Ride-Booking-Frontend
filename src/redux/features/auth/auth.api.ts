@@ -33,6 +33,15 @@ export const authApi = baseApi.injectEndpoints({
       }),
       providesTags: ["USER"],
     }),
+    updateUser: builder.mutation({
+      query: ({ userId, payload }) => ({
+        url: `/auth/user-update/${userId}`,
+        method: "PATCH", // ✅ patch method
+        body: payload,
+      }),
+      invalidatesTags: ["USER"],
+    }),
+  
   }),
 });
 
@@ -41,4 +50,5 @@ export const {
   useLoginMutation,
   useUserInfoQuery,
   useLogoutMutation,
+  useUpdateUserMutation
 } = authApi;

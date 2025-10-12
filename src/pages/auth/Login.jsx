@@ -1,29 +1,35 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-// import { useNavigate } from "react-router-dom";
 import { useLoginMutation } from "../../redux/features/auth/auth.api";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { useUser } from "../../providers/UserProvider";
 
-
-
-const Login  = () => {
+const Login = () => {
   const { register, handleSubmit } = useForm();
   const [login, { isLoading, isError, error }] = useLoginMutation();
-//   const navigate = useNavigate();
+  const { loginUser } = useUser();
+  const navigate = useNavigate();
 
-const onSubmit = async (data) => {
-  console.log("Login form data:", data);
-  try {
-    const result = await login(data).unwrap();
-    console.log("Login success:", result);
-    localStorage.setItem("token", result?.token);
-    toast.success("login successfully")
-    // navigate("/dashboard");
-  } catch (err) {
-    console.error("Login failed:", err);
-  }
-};
+  const onSubmit = async (data) => {
+    console.log("Login form data:", data);
+    try {
+      const result = await login(data).unwrap();
+      console.log("Login success:", result);
 
+      if (result?.success) {
+        localStorage.setItem("token", result?.data?.token);
+        loginUser(result.data); // ✅ Store role, token, etc. globally
+        toast.success("Login successfully");
+        navigate("/dashboard");
+      } else {
+        toast.error(result?.message || "Login failed");
+      }
+    } catch (err) {
+      console.error("Login failed:", err);
+      toast.error("Invalid credentials");
+    }
+  };
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
@@ -57,7 +63,7 @@ const onSubmit = async (data) => {
 
           {isError && (
             <p className="text-red-500 text-sm text-center">
-              {(error )?.data?.message || "Invalid credentials"}
+              {error?.data?.message || "Invalid credentials"}
             </p>
           )}
 
